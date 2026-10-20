@@ -7,7 +7,7 @@ export default function Hero() {
     <section className="relative flex min-h-[680px] flex-col overflow-hidden bg-[#07111b] sm:min-h-[760px] lg:min-h-[860px]">
       <div className="absolute inset-0">
         <Image
-          src="/images/main.png"
+          src="/images/main.jpg"
           alt="Students entering the ZIM.ca student rental at 1658-1660 Baseline Road in Ottawa"
           fill
           priority

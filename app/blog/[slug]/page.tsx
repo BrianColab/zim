@@ -29,7 +29,7 @@ export async function generateMetadata({
   }
 
   const metadataImage =
-    post.image === "/images/main.png"
+    post.image === "/images/main.jpg"
       ? "/images/og-zim-student-rentals.jpg"
       : post.image;
 
@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.description,
     image: `https://www.zim.ca${
-      post.image === "/images/main.png"
+      post.image === "/images/main.jpg"
         ? "/images/og-zim-student-rentals.jpg"
         : post.image
     }`,

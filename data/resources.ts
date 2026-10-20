@@ -10,7 +10,7 @@ export interface Resource {
 export const resources: Resource[] = [
   {
     id: 1,
-    image: "/images/gallery/photo-6.jpg",
+    image: "/images/8-1660 Baseline Ottawa Ontario _0012.jpg",
     title: "Move-In Guide",
     category: "Before arrival",
     description: "What to bring, key pickup, setup basics, and first-day notes.",
@@ -18,7 +18,7 @@ export const resources: Resource[] = [
   },
   {
     id: 2,
-    image: "/images/gallery/photo-3.jpg",
+    image: "/images/4-1660 Baseline Ottawa Ontario _0001.jpg",
     title: "Shared Living Guide",
     category: "At ZIM.ca",
     description: "Quiet hours, shared spaces, guests, cleaning, and maintenance.",
@@ -26,7 +26,7 @@ export const resources: Resource[] = [
   },
   {
     id: 3,
-    image: "/images/gallery/photo-12.jpg",
+    image: "/images/15-1660 Baseline Ottawa Ontario _0006.jpg",
     title: "Neighbourhood Guide",
     category: "Nearby",
     description: "Campus routes, transit, groceries, cafes, and study spots.",

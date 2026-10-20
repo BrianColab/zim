@@ -72,7 +72,7 @@ export default function LandlordCTA() {
             <div className="absolute -right-10 -top-8 h-32 w-32 border-t-4 border-r-4 border-[#c8f535]" />
             <div className="relative aspect-[16/10] rounded-[8px] overflow-hidden border border-white/[0.1] shadow-[0_28px_80px_rgba(0,0,0,0.36)]">
               <Image
-                src="/images/unit-dining.jpg"
+                src="/images/8-1660 Baseline Ottawa Ontario _0012.jpg"
                 alt="Clean shared dining and study area at ZIM.ca"
                 fill
                 sizes="(min-width: 1024px) 54vw, 100vw"

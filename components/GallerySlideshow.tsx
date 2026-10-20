@@ -4,18 +4,18 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
 const photos = [
-  "/images/gallery/1-main.jpg",
-  "/images/gallery/3-1660 Baseline Ottawa Ontario _0004.jpg",
-  "/images/gallery/6-1660 Baseline Ottawa Ontario _0009.jpg",
-  "/images/gallery/7-1660 Baseline Ottawa Ontario _0011.jpg",
-  "/images/gallery/8-1660 Baseline Ottawa Ontario _0012.jpg",
-  "/images/gallery/9-1660 Baseline Ottawa Ontario _0014.jpg",
-  "/images/gallery/10-1660 Baseline Ottawa Ontario _0015.jpg",
-  "/images/gallery/11-1660 Baseline Ottawa Ontario _0017.jpg",
-  "/images/gallery/15-1660 Baseline Ottawa Ontario _0006.jpg",
-  "/images/UnitA Double.png",
-  "/images/UnitB Single.png",
-  "/images/Unit B Double.png",
+  "/images/1-main.jpg",
+  "/images/3-1660 Baseline Ottawa Ontario _0004.jpg",
+  "/images/6-1660 Baseline Ottawa Ontario _0009.jpg",
+  "/images/7-1660 Baseline Ottawa Ontario _0011.jpg",
+  "/images/8-1660 Baseline Ottawa Ontario _0012.jpg",
+  "/images/9-1660 Baseline Ottawa Ontario _0014.jpg",
+  "/images/10-1660 Baseline Ottawa Ontario _0015.jpg",
+  "/images/11-1660 Baseline Ottawa Ontario _0017.jpg",
+  "/images/15-1660 Baseline Ottawa Ontario _0006.jpg",
+  "/images/UnitA Double.jpg",
+  "/images/UnitB Single.jpg",
+  "/images/Unit B Double.jpg",
 ];
 
 export default function GallerySlideshow() {

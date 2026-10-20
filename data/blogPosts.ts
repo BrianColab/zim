@@ -35,7 +35,7 @@ const cornerstoneBlogPosts: BlogPost[] = [
     published: "2026-05-29",
     updated: "2026-05-29",
     readTime: "6 min read",
-    image: "/images/guide.png",
+    image: "/images/guide.jpg",
     keywords: [
       "Algonquin College housing",
       "student housing near Algonquin College",
@@ -102,7 +102,7 @@ const cornerstoneBlogPosts: BlogPost[] = [
     published: "2026-05-29",
     updated: "2026-05-29",
     readTime: "5 min read",
-    image: "/images/budget.png",
+    image: "/images/budget.jpg",
     keywords: [
       "student housing budget Ottawa",
       "Ottawa student rent costs",
@@ -168,7 +168,7 @@ const cornerstoneBlogPosts: BlogPost[] = [
     published: "2026-05-29",
     updated: "2026-05-29",
     readTime: "5 min read",
-    image: "/images/checklist.png",
+    image: "/images/checklist.jpg",
     keywords: [
       "student move-in checklist Ottawa",
       "furnished student room checklist",
@@ -300,7 +300,7 @@ const cornerstoneBlogPosts: BlogPost[] = [
     published: "2026-05-29",
     updated: "2026-05-29",
     readTime: "4 min read",
-    image: "/images/unit-dining.jpg",
+    image: "/images/8-1660 Baseline Ottawa Ontario _0012.jpg",
     keywords: [
       "single student room",
       "pair student room",

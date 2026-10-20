@@ -16,8 +16,8 @@ export interface Property {
 export const properties: Property[] = [
   {
     id: 1,
-    image: "/images/gallery/photo-9.jpg",
-    imageDouble: "/images/UnitA Double.png",
+    image: "/images/11-1660 Baseline Ottawa Ontario _0017.jpg",
+    imageDouble: "/images/UnitA Double.jpg",
     imageAlt:
       "Furnished student bedroom in unit 1660A at 1660 Baseline Road in Ottawa",
     address: "1660A - 1660 Baseline Road",
@@ -39,8 +39,8 @@ export const properties: Property[] = [
   },
   {
     id: 2,
-    image: "/images/UnitB Single.png",
-    imageDouble: "/images/Unit B Double.png",
+    image: "/images/UnitB Single.jpg",
+    imageDouble: "/images/Unit B Double.jpg",
     imageAlt:
       "Furnished student room in unit 1660B at 1660 Baseline Road in Ottawa",
     address: "1660B - 1660 Baseline Road",
@@ -61,8 +61,8 @@ export const properties: Property[] = [
   },
   {
     id: 3,
-    image: "/images/gallery/photo-9.jpg",
-    imageDouble: "/images/UnitA Double.png",
+    image: "/images/11-1660 Baseline Ottawa Ontario _0017.jpg",
+    imageDouble: "/images/UnitA Double.jpg",
     imageAlt:
       "Furnished student bedroom in unit 1658A at 1658 Baseline Road in Ottawa",
     address: "1658A - 1658 Baseline Road",
@@ -84,8 +84,8 @@ export const properties: Property[] = [
   },
   {
     id: 4,
-    image: "/images/UnitB Single.png",
-    imageDouble: "/images/Unit B Double.png",
+    image: "/images/UnitB Single.jpg",
+    imageDouble: "/images/Unit B Double.jpg",
     imageAlt:
       "Furnished student room in unit 1658B at 1658 Baseline Road in Ottawa",
     address: "1658B - 1658 Baseline Road",

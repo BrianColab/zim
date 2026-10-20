@@ -190,7 +190,7 @@ Return ONLY valid JSON matching this exact TypeScript shape:
   "published": "${today}",
   "updated": "${today}",
   "readTime": "5 min read",
-  "image": "/images/main.png",
+  "image": "/images/main.jpg",
   "keywords": ["keyword 1", "keyword 2", "keyword 3", "keyword 4", "keyword 5"],
   "excerpt": "one useful summary sentence",
   "sections": [
@@ -206,7 +206,7 @@ Requirements:
 - Each section must have 2 concise paragraphs.
 - Include 3 to 5 FAQs.
 - Mention Ottawa, Nepean, Algonquin College, Baseline Road, and student housing naturally where relevant.
-- Use one of these images only: /images/main.png, /images/unit-bedroom.jpg, /images/unit-dining.jpg, /images/1-main.jpg.
+- Use one of these images only: /images/main.jpg, /images/9-1660 Baseline Ottawa Ontario _0014.jpg, /images/8-1660 Baseline Ottawa Ontario _0012.jpg, /images/1-main.jpg.
 - No markdown, no HTML, no citations.
 `;
 

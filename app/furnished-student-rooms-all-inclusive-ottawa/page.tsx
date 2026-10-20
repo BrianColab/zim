@@ -150,7 +150,7 @@ export default function FurnishedAllInclusiveStudentRoomsPage() {
         <section className="relative flex min-h-[680px] flex-col overflow-hidden bg-[#07111b] sm:min-h-[740px]">
           <div className="absolute inset-0">
             <Image
-              src="/images/main.png"
+              src="/images/main.jpg"
               alt="Furnished all-inclusive student room at ZIM.ca, 1658-1660 Baseline Road Ottawa"
               fill
               priority
