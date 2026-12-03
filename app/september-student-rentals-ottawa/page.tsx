@@ -11,7 +11,7 @@ import StudentHousingResources from "@/components/StudentHousingResources";
 import SeasonalRentalCallout from "@/components/SeasonalRentalCallout";
 import { properties } from "@/data/properties";
 import { septemberStudentRentalFaqs } from "@/data/septemberStudentRentalFaqs";
-import { seasonalSeo } from "@/lib/seasonalSeo";
+import { seasonalContactPayload, seasonalSeo } from "@/lib/seasonalSeo";
 
 const canonicalUrl = "https://www.zim.ca/september-student-rentals-ottawa";
 const pageTitle =
@@ -162,11 +162,7 @@ export default function SeptemberStudentRentalsOttawaPage() {
                     View Student Rooms
                   </Link>
                   <ContactTrigger
-                    payload={{
-                      roomType: "Availability",
-                      moveIn: "2026-09-01",
-                      lease: "September student rental inquiry",
-                    }}
+                    payload={seasonalContactPayload}
                     className="inline-flex items-center justify-center rounded-[10px] border border-white/12 bg-white/[0.08] px-5 py-4 text-[13px] font-extrabold text-white backdrop-blur-md transition hover:border-[#c8f535]/60 hover:bg-white/[0.12]"
                   >
                     Book a Showing
@@ -432,11 +428,7 @@ export default function SeptemberStudentRentalsOttawaPage() {
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ContactTrigger
-                payload={{
-                  roomType: "Availability",
-                  moveIn: "2026-09-01",
-                  lease: "September student rental inquiry",
-                }}
+                payload={seasonalContactPayload}
                 className="inline-flex items-center justify-center rounded-[10px] bg-[#c8f535] px-5 py-4 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
               >
                 book a showing

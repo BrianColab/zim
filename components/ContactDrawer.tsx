@@ -23,6 +23,10 @@ function todayIso() {
 }
 
 function syncMessageMoveIn(message: string, moveIn: string) {
+  if (!moveIn) {
+    return message.replace(/^Move-in date: [^\n]*(?:\n|$)/m, "").trimEnd();
+  }
+
   const moveInLine = `Move-in date: ${moveIn}`;
 
   if (/^Move-in date: .+$/m.test(message)) {
@@ -38,7 +42,7 @@ export default function ContactDrawer() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [interest, setInterest] = useState(interestOptions[0]);
-  const [moveIn, setMoveIn] = useState("2026-09-01");
+  const [moveIn, setMoveIn] = useState("");
   const [minMoveIn] = useState(todayIso);
   const [message, setMessage] = useState("");
   const [company, setCompany] = useState("");
@@ -55,15 +59,15 @@ export default function ContactDrawer() {
         setInterest(payload.roomType);
       }
 
-      if (payload?.moveIn) {
-        setMoveIn(payload.moveIn);
-      }
+      const requestedMoveIn = payload?.moveIn || "";
+      const nextMoveIn = requestedMoveIn >= todayIso() ? requestedMoveIn : "";
+      setMoveIn(nextMoveIn);
 
-      if (payload?.roomType || payload?.moveIn || payload?.lease) {
+      if (payload?.roomType || nextMoveIn || payload?.lease) {
         setMessage(
           [
             payload?.roomType ? `Room type: ${payload.roomType}` : "",
-            payload?.moveIn ? `Move-in date: ${payload.moveIn}` : "",
+            nextMoveIn ? `Move-in date: ${nextMoveIn}` : "",
             payload?.lease ? `Lease preference: ${payload.lease}` : "",
             payload?.roomType?.includes("pair")
               ? "Pair room note: we are two friends applying together."
@@ -72,6 +76,8 @@ export default function ContactDrawer() {
             .filter(Boolean)
             .join("\n"),
         );
+      } else {
+        setMessage((currentMessage) => syncMessageMoveIn(currentMessage, ""));
       }
 
       setOpen(true);
@@ -127,6 +133,7 @@ export default function ContactDrawer() {
     setName("");
     setEmail("");
     setPhone("");
+    setMoveIn("");
     setMessage("");
   }
 
@@ -303,7 +310,7 @@ export default function ContactDrawer() {
 
                 <label className="grid gap-2">
                   <span className="text-[12px] font-bold text-zinc-700">
-                    Move-in
+                    Move-in (optional)
                   </span>
                   <input
                     type="date"

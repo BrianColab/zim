@@ -24,7 +24,7 @@ function todayIso() {
 }
 
 export default function SearchBar() {
-  const [moveIn, setMoveIn] = useState("2026-09-01");
+  const [moveIn, setMoveIn] = useState("");
   const [minMoveIn] = useState(todayIso);
   const [suiteType, setSuiteType] = useState(suiteTypes[0]);
   const [lease, setLease] = useState(leaseOptions[0]);

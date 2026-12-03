@@ -153,7 +153,6 @@ export default function BaselineStationStudentRentalsPage() {
                   <ContactTrigger
                     payload={{
                       roomType: "Availability",
-                      moveIn: "2026-09-01",
                       lease: "Baseline Station student rental inquiry",
                     }}
                     className="inline-flex items-center justify-center rounded-[10px] bg-[#c8f535] px-5 py-4 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
@@ -334,7 +333,6 @@ export default function BaselineStationStudentRentalsPage() {
                 <ContactTrigger
                   payload={{
                     roomType: "Availability",
-                    moveIn: "2026-09-01",
                     lease: "Baseline Station student rental inquiry",
                   }}
                   className="rounded-[8px] border border-black/[0.1] bg-white px-4 py-3 text-[12px] font-extrabold text-zinc-800 transition hover:border-[#60710f]/40"
@@ -373,7 +371,6 @@ export default function BaselineStationStudentRentalsPage() {
               <ContactTrigger
                 payload={{
                   roomType: "Availability",
-                  moveIn: "2026-09-01",
                   lease: "Baseline Station student rental inquiry",
                 }}
                 className="inline-flex items-center justify-center rounded-[10px] bg-[#c8f535] px-5 py-4 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"

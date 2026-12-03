@@ -43,7 +43,6 @@ export default function Footer() {
             <ContactTrigger
               payload={{
                 roomType: "Availability",
-                moveIn: "2026-09-01",
                 lease: "Footer showing inquiry",
               }}
               className="mt-5 inline-flex rounded-[10px] bg-[#c8f535] px-4 py-3 text-[12px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
