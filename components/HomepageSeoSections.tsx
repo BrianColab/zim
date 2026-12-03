@@ -129,7 +129,6 @@ export default function HomepageSeoSections() {
             <ContactTrigger
               payload={{
                 roomType: "Availability",
-                moveIn: "2026-09-01",
                 lease: "Student rental inquiry",
               }}
               className="inline-flex rounded-[10px] bg-[#c8f535] px-5 py-4 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"

@@ -25,7 +25,6 @@ export default function StudentHousingCta({
           <ContactTrigger
             payload={{
               roomType: "Availability",
-              moveIn: "2026-09-01",
               lease: "Student rental inquiry",
             }}
             className="inline-flex items-center justify-center rounded-[10px] bg-[#c8f535] px-5 py-4 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
@@ -35,7 +34,6 @@ export default function StudentHousingCta({
           <ContactTrigger
             payload={{
               roomType: "General question",
-              moveIn: "2026-09-01",
               lease: "Question about student rooms",
             }}
             className="inline-flex items-center justify-center rounded-[10px] border border-white/12 bg-white/[0.08] px-5 py-4 text-[13px] font-extrabold text-white transition hover:border-[#c8f535]/60 hover:bg-white/[0.12]"

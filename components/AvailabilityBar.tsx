@@ -73,7 +73,6 @@ export default function AvailabilityBar() {
                 key={option.roomType}
                 payload={{
                   roomType: option.roomType,
-                  moveIn: "2026-09-01",
                   lease: "Student rental inquiry",
                 }}
                 className="rounded-[8px] border border-white/12 bg-white/[0.07] px-4 py-3 text-left transition hover:bg-white/[0.12] sm:min-w-[132px]"
@@ -89,7 +88,6 @@ export default function AvailabilityBar() {
             <ContactTrigger
               payload={{
                 roomType: "Availability",
-                moveIn: "2026-09-01",
                 lease: "Student rental inquiry",
               }}
               className="rounded-[8px] bg-[#c8f535] px-5 py-3 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
@@ -117,7 +115,6 @@ export default function AvailabilityBar() {
           <ContactTrigger
             payload={{
               roomType: "Availability",
-              moveIn: "2026-09-01",
               lease: "Student rental inquiry",
             }}
             className="shrink-0 rounded-[8px] bg-[#c8f535] px-4 py-2.5 text-[12.5px] font-extrabold text-[#07111b]"

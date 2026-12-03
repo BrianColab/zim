@@ -45,7 +45,6 @@ export default function Hero() {
               <ContactTrigger
                 payload={{
                   roomType: "Unit B single occupancy",
-                  moveIn: "2026-09-01",
                   lease: "Student rental inquiry",
                 }}
                 className="inline-flex max-w-full items-center gap-4 rounded-[12px] border border-[#c8f535]/70 bg-[#c8f535] px-5 py-4 text-left text-[#07111b] shadow-[0_22px_60px_rgba(0,0,0,0.3)] transition hover:bg-[#d6fa57] sm:min-w-[365px]"
