@@ -268,7 +268,7 @@ export default function ContactDrawer() {
 
                   <label className="grid min-w-0 gap-2">
                     <span className="text-[12px] font-bold text-zinc-700">
-                      Move-in date (optional)
+                      Move-in date
                     </span>
                     <input
                       type="date"
