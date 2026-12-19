@@ -50,9 +50,9 @@ export async function generateMetadata({
       images: [
         {
           url: metadataImage,
-          width: 1200,
-          height: 630,
-          alt: post.title,
+          width: post.cover?.width ?? 1200,
+          height: post.cover?.height ?? 630,
+          alt: post.cover?.alt ?? post.title,
         },
       ],
     },
@@ -60,7 +60,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [metadataImage],
+      images: [{ url: metadataImage, alt: post.cover?.alt ?? post.title }],
     },
   };
 }
@@ -160,20 +160,23 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <main className="bg-[#f5f1e8]">
         <article>
           <section className="relative overflow-hidden bg-[#07111b] pt-32 text-white">
-            <div className="absolute inset-0">
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover opacity-28"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#07111b] via-[#07111b]/88 to-[#07111b]/42" />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#07111b]/50 via-transparent to-[#07111b]" />
-            </div>
-
-            <div className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+            {!post.cover && (
+              <div className="absolute inset-0">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover opacity-28"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#07111b] via-[#07111b]/88 to-[#07111b]/42" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#07111b]/50 via-transparent to-[#07111b]" />
+              </div>
+            )}
+            <div className={post.cover
+              ? "relative mx-auto grid max-w-7xl items-center gap-7 px-4 pb-10 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-10"
+              : "relative mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"}>
               <div className="max-w-4xl">
                 <Link
                   href="/blog"
@@ -184,7 +187,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <p className="section-kicker mt-8 text-[#c8f535]">
                   {post.category}
                 </p>
-                <h1 className="mt-5 font-heading text-[clamp(2.85rem,7vw,5.8rem)] font-black leading-[0.88] tracking-[-0.022em]">
+                <h1 className={post.cover
+                  ? "mt-4 text-balance font-heading text-[clamp(2.25rem,4vw,3.5rem)] font-extrabold leading-[1.08] tracking-tight"
+                  : "mt-5 font-heading text-[clamp(2.85rem,7vw,5.8rem)] font-black leading-[0.88] tracking-[-0.022em]"}>
                   {post.title}
                 </h1>
                 <p className="section-copy mt-7 text-white/66">
@@ -195,6 +200,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <span>Updated {post.updated}</span>
                 </div>
               </div>
+              {post.cover && (
+                <Image
+                  src={post.image}
+                  alt={post.cover.alt}
+                  width={post.cover.width}
+                  height={post.cover.height}
+                  priority
+                  sizes="(min-width: 1280px) 594px, (min-width: 1024px) 48vw, 100vw"
+                  className="h-auto w-full rounded-xl"
+                />
+              )}
             </div>
           </section>
 

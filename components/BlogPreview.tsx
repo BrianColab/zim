@@ -36,7 +36,7 @@ export default function BlogPreview() {
               <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
                 <Image
                   src={post.image}
-                  alt={post.title}
+                  alt={post.cover?.alt ?? post.title}
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover transition duration-500 group-hover:scale-[1.04]"

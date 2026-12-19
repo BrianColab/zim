@@ -19,6 +19,7 @@ export type BlogPost = {
   updated: string;
   readTime: string;
   image: string;
+  cover?: { width: number; height: number; alt: string };
   keywords: string[];
   excerpt: string;
   sections: BlogSection[];
@@ -26,6 +27,68 @@ export type BlogPost = {
 };
 
 const cornerstoneBlogPosts: BlogPost[] = [
+  {
+    slug: "ottawa-winter-student-life",
+    title: "Your First Winter at Algonquin College",
+    description: "A practical guide to walking to class, packing for long days on campus and managing winter expenses in Ottawa.",
+    category: "Student Life",
+    published: "2026-12-19",
+    updated: "2026-12-19",
+    readTime: "3 min read",
+    image: "/images/ottawa-winter-student-life.webp",
+    cover: {
+      width: 1672,
+      height: 941,
+      alt: "Two students in winter coats and knit hats walking together on a snowy campus path.",
+    },
+    keywords: ["Ottawa winter student life", "Algonquin College students", "winter commute in Nepean"],
+    excerpt: "What do you do with wet boots during a three-hour lecture? A few small changes to your campus routine can make winter in Ottawa much more comfortable.",
+    sections: [
+      {
+        heading: "Try the walk before your first early class",
+        body: [
+          "Start with the building and room number on your timetable. A map pin for Algonquin College gets you to campus, but it might leave you on the opposite side of the building from your classroom. Find the entrance you’ll actually use, then walk the last stretch indoors.",
+          "If you’re [[living near Algonquin College|/algonquin-student-rentals-ottawa]], try the trip from your front door with your usual backpack. Notice where you have to wait to cross Baseline Road and where a snowbank might make a familiar shortcut awkward. Time the trip all the way to your classroom.",
+          "Save a second route for mornings when you’d prefer to take the bus. Check the [[transit options near Baseline Station|/student-rentals-nepean-baseline-station]] for the return trip too, especially if your last class ends in the evening.",
+        ],
+      },
+      {
+        heading: "Pack for the hours you spend indoors",
+        body: [
+          "A warm pair of boots feels great on the walk to school. By the second hour of a lecture, you might prefer lighter shoes. On long campus days, pack a pair of indoor shoes and a bag for your boots. Keep a spare pair of socks in a separate dry pocket.",
+          "Choose layers you can take off easily in a classroom. Leave a little room at the top of your backpack for your hat, scarf and mittens so they don’t end up on the floor under your seat.",
+        ],
+      },
+      {
+        heading: "Make room for wet gear at home",
+        body: [
+          "In a shared entryway, four pairs of snowy boots can turn into a puddle by dinner. Agree with your housemates on a spot for a boot tray and a place to hang damp coats. Leave room for the next person to open the door with a bag of groceries.",
+          "Before buying anything bulky, check what’s already in the house. A shared tray or drying rack might be the only thing missing from your [[move-in checklist|/resources#move-in]].",
+        ],
+      },
+      {
+        heading: "Budget for the first snowfall",
+        body: [
+          "Separate one-time purchases like boots and a winter coat from monthly costs like rent and transportation. If you already own warm layers, try them together before buying a new wardrobe. For second-hand boots, check the tread and try them on with the socks you’ll wear to school.",
+          "When comparing [[student housing costs in Ottawa|/ottawa-student-housing-cost-guide]], ask whether heat and electricity are included. At ZIM.ca, both are part of the monthly rent. If another rental bills separately, ask for an example winter bill and find out how housemates divide it.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Should I bring a change of shoes to campus?",
+        answer: "It’s worth trying on long days. Pick a lightweight pair that fits in your bag and bring something to carry your wet boots in.",
+      },
+      {
+        question: "How much extra time should I allow for the walk?",
+        answer: "Try your route after a snowfall and compare it with your usual walk. Include the time you spend at crossings and getting from the entrance to your classroom.",
+      },
+      {
+        question: "Does ZIM.ca charge separately for heat in winter?",
+        answer: "No. Heat and electricity are included in your monthly rent throughout the year.",
+      },
+    ],
+  },
   {
     slug: "algonquin-college-housing-guide",
     title: "Algonquin College Housing Guide: Where Students Can Live in Ottawa",

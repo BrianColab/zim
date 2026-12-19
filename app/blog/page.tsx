@@ -38,6 +38,7 @@ export default function BlogPage() {
       "@type": "BlogPosting",
       position: index + 1,
       headline: post.title,
+      image: `https://www.zim.ca${post.image}`,
       description: post.description,
       url: `https://www.zim.ca/blog/${post.slug}`,
       datePublished: post.published,
@@ -85,7 +86,7 @@ export default function BlogPage() {
                   <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100">
                     <Image
                       src={post.image}
-                      alt={post.title}
+                      alt={post.cover?.alt ?? post.title}
                       fill
                       sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="object-cover transition duration-500 group-hover:scale-[1.04]"
