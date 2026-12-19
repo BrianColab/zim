@@ -30,10 +30,10 @@ export default function WalkRouteButton({
         </svg>
       </span>
       <span className="min-w-0">
-        <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#c8f535]">
+        <span className="block text-[11px] font-extrabold uppercase leading-4 tracking-[0.16em] text-[#c8f535]">
           Walking route
         </span>
-        <span className="mt-0.5 block text-[14px] font-extrabold leading-tight">
+        <span className="mt-0.5 block text-[14px] font-extrabold leading-7">
           See the walk to Algonquin
         </span>
       </span>

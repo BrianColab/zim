@@ -155,7 +155,7 @@ export default function OttawaStudentHousingCostGuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="relative flex min-h-[680px] flex-col overflow-hidden bg-[#07111b] sm:min-h-[740px]">
           <div className="absolute inset-0">
             <Image
@@ -265,8 +265,7 @@ export default function OttawaStudentHousingCostGuidePage() {
                 </h2>
               </div>
               <p className="section-copy text-zinc-600">
-                Avoid relying on exact citywide averages unless the source is
-                current and comparable. These factors change the total cost.
+                When comparing rents, check what each room includes and which costs you’ll pay separately.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

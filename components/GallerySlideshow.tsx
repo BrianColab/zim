@@ -1,177 +1,81 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useRef, useState } from "react";
+import HomeSection from "./HomeSection";
 
-const photos = [
-  "/images/1-main.jpg",
-  "/images/3-1660 Baseline Ottawa Ontario _0004.jpg",
-  "/images/6-1660 Baseline Ottawa Ontario _0009.jpg",
-  "/images/7-1660 Baseline Ottawa Ontario _0011.jpg",
-  "/images/8-1660 Baseline Ottawa Ontario _0012.jpg",
-  "/images/9-1660 Baseline Ottawa Ontario _0014.jpg",
-  "/images/10-1660 Baseline Ottawa Ontario _0015.jpg",
-  "/images/11-1660 Baseline Ottawa Ontario _0017.jpg",
-  "/images/15-1660 Baseline Ottawa Ontario _0006.jpg",
-  "/images/UnitA Double.jpg",
-  "/images/UnitB Single.jpg",
-  "/images/Unit B Double.jpg",
+const slides = [
+  ["1-main.jpg", "Front entrance", "Two front doors above a shared staircase on Baseline Road"],
+  ["3-1660 Baseline Ottawa Ontario _0004.jpg", "Side entrance", "Wooden entrance steps and a paved walkway beside the building"],
+  ["6-1660 Baseline Ottawa Ontario _0009.jpg", "Bathroom", "Vanity beside a bathtub with a tiled shower wall"],
+  ["7-1660 Baseline Ottawa Ontario _0011.jpg", "Shared kitchen", "Kitchen with dark cabinets, a refrigerator and stools at the island"],
+  ["8-1660 Baseline Ottawa Ontario _0012.jpg", "Kitchen and living area", "Kitchen island facing the windows in an open living space"],
+  ["9-1660 Baseline Ottawa Ontario _0014.jpg", "Furnished bedroom", "Bed and desk beside tall windows"],
+  ["10-1660 Baseline Ottawa Ontario _0015.jpg", "Bathroom layout", "Bathtub, window and vanity with a mirrored cabinet"],
+  ["11-1660 Baseline Ottawa Ontario _0017.jpg", "Bedroom and study space", "Desk and office chair across from a bed near two windows"],
+  ["15-1660 Baseline Ottawa Ontario _0006.jpg", "Outdoor space", "Open lawn bordered by trees"],
+  ["UnitA Double.jpg", "Two-bed room", "Two beds with bedside tables and a desk by a window"],
+  ["UnitB Single.jpg", "Single bedroom", "Single bed beside a mirrored closet with a desk opposite"],
+  ["Unit B Double.jpg", "Shared bedroom", "Two beds with a desk and chair between them"],
 ];
 
 export default function GallerySlideshow() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const strip = useRef<HTMLDivElement>(null);
+  const [file, caption, alt] = slides[active];
 
-  const slides = useMemo(
-    () =>
-      photos.map((photo, index) => ({
-        src: photo,
-        alt: `ZIM.ca residence gallery photo ${index + 1}`,
-      })),
-    []
-  );
-
-  useEffect(() => {
-    if (paused) return;
-
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % slides.length);
-    }, 4200);
-
-    return () => window.clearInterval(timer);
-  }, [paused, slides.length]);
-
-  const goToPrevious = () => {
-    setActive((current) => (current - 1 + slides.length) % slides.length);
-  };
-
-  const goToNext = () => {
-    setActive((current) => (current + 1) % slides.length);
-  };
+  function show(index: number, focusThumb = false) {
+    const next = (index + slides.length) % slides.length;
+    setActive(next);
+    const row = strip.current;
+    const thumb = row?.children[next] as HTMLElement | undefined;
+    if (row && thumb) {
+      if (focusThumb) thumb.focus({ preventScroll: true });
+      row.scrollLeft = thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2;
+    }
+  }
 
   return (
-    <section
-      id="gallery"
-      className="bg-[#07111b] py-16 text-white sm:py-20"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="section-kicker text-[#c8f535]">
-              Full property gallery
-            </p>
-            <h2 className="section-heading-tight headline-on-dark mt-4 text-white">
-              <span className="headline-main">
-                See every <span className="headline-accent-lime">room</span>
-              </span>
-              <span className="headline-sub">
-                angles, finishes, and shared spaces.
-              </span>
-            </h2>
+    <HomeSection id="gallery" tone="navy" eyebrow="Photo gallery" title="Explore the Property">
+      <p className="mb-6 text-white/85 lg:text-[17px]">Take a closer look at the bedrooms, kitchens, bathrooms and shared living spaces.</p>
+      <div role="group" aria-label="Property photos" onKeyDown={(event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          show(active + (event.key === "ArrowRight" ? 1 : -1), strip.current?.contains(event.target as Node));
+        }
+      }}>
+        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-8">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-black sm:aspect-[3/2]">
+            <Image src={`/images/${file}`} alt={alt} fill sizes="(min-width: 1024px) 72vw, 100vw" className="object-contain" />
           </div>
-          <div className="hidden items-center gap-2 md:flex">
-            <button
-              type="button"
-              aria-label="Show previous gallery photo"
-              onClick={goToPrevious}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[24px] font-bold leading-none text-white transition hover:bg-white/16"
-            >
-              &lsaquo;
-            </button>
-            <button
-              type="button"
-              aria-label="Show next gallery photo"
-              onClick={goToNext}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/8 text-[24px] font-bold leading-none text-white transition hover:bg-white/16"
-            >
-              &rsaquo;
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[8px] bg-black shadow-[0_28px_80px_rgba(0,0,0,0.38)] sm:aspect-[16/10] md:aspect-[16/9]">
-            {slides.map((slide, index) => (
-              <Image
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                sizes="(min-width: 1280px) 1216px, 100vw"
-                priority={index === 0}
-                className={`object-cover transition duration-700 ease-out ${
-                  index === active
-                    ? "scale-100 opacity-100"
-                    : "scale-[1.025] opacity-0"
-                }`}
-              />
-            ))}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/72 via-black/20 to-transparent p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/72">
-                  {String(active + 1).padStart(2, "0")} /{" "}
-                  {String(slides.length).padStart(2, "0")}
-                </p>
-                <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/20">
-                  <div
-                    className="h-full rounded-full bg-[#c8f535] transition-all duration-500"
-                    style={{
-                      width: `${((active + 1) / slides.length) * 100}%`,
-                    }}
-                  />
-                </div>
+          <div className="min-w-0">
+            <div className="flex items-center justify-between gap-2 lg:block">
+              <p aria-live="polite" aria-atomic="true" className="font-heading text-lg font-bold leading-tight lg:text-2xl">
+                <span className="mb-1 block font-sans text-xs font-bold tracking-widest text-[#c8f535] lg:mb-3">{active + 1} / {slides.length}</span>
+                {caption}
+              </p>
+              <div className="flex shrink-0 gap-2 lg:mt-6">
+                {[-1, 1].map(step => (
+                  <button key={step} type="button" onClick={() => show(active + step)}
+                    aria-label={step < 0 ? "Show previous gallery photo" : "Show next gallery photo"}
+                    className="grid size-11 place-items-center rounded-full border border-white/40 text-xl hover:border-[#c8f535] hover:text-[#c8f535]">
+                    {step < 0 ? "←" : "→"}
+                  </button>
+                ))}
               </div>
             </div>
-            <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between md:hidden">
-              <button
-                type="button"
-                aria-label="Show previous gallery photo"
-                onClick={goToPrevious}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/18 bg-black/42 text-[24px] font-bold leading-none text-white backdrop-blur transition hover:bg-black/58"
-              >
-                &lsaquo;
-              </button>
-              <button
-                type="button"
-                aria-label="Show next gallery photo"
-                onClick={goToNext}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/18 bg-black/42 text-[24px] font-bold leading-none text-white backdrop-blur transition hover:bg-black/58"
-              >
-                &rsaquo;
-              </button>
+            <div ref={strip} className="relative mt-4 flex gap-2 overflow-x-auto py-2 lg:grid lg:grid-cols-3">
+              {slides.map(([src, name], i) => (
+                <button key={src} type="button" onClick={() => show(i)} aria-pressed={active === i}
+                  aria-label={`Show gallery photo ${i + 1}, ${name}`}
+                  className="relative aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg border-2 border-transparent focus-visible:outline-offset-[-4px] aria-pressed:border-[#c8f535] lg:w-full">
+                  <Image src={`/images/${src}`} alt="" fill sizes="100px" className="object-cover" />
+                </button>
+              ))}
             </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-12">
-            {slides.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={`Show gallery photo ${index + 1}`}
-                onClick={() => setActive(index)}
-                className={`group relative aspect-[4/3] overflow-hidden rounded-[8px] border transition ${
-                  index === active
-                    ? "border-[#c8f535] opacity-100 ring-2 ring-[#c8f535]/35"
-                    : "border-white/10 opacity-70 hover:border-white/28 hover:opacity-100"
-                }`}
-              >
-                <Image
-                  src={slide.src}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1280px) 96px, (min-width: 768px) 16vw, 33vw"
-                  className="object-cover transition duration-300 group-hover:scale-[1.04]"
-                />
-                <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/58 px-2 py-0.5 text-[10px] font-extrabold text-white/82">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </button>
-            ))}
           </div>
         </div>
       </div>
-    </section>
+    </HomeSection>
   );
 }

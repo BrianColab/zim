@@ -2,51 +2,50 @@
 
 import { useEffect, useRef, useState } from "react";
 import ContactTrigger from "./ContactTrigger";
+import { roomOptions } from "@/data/roomOptions";
 
 const quickOptions = [
-  {
-    label: "Unit B",
-    roomType: "Unit B single occupancy",
-    price: "$850",
-  },
-  {
-    label: "Unit A",
-    roomType: "Unit A private room",
-    price: "$900",
-  },
-  {
-    label: "Pair room",
-    roomType: "Unit A pair room - 2 friends",
-    price: "$1000+",
-  },
+  roomOptions.lowerSingle,
+  roomOptions.upperSingle,
+  roomOptions.lowerPair,
 ];
 
 export default function AvailabilityBar() {
-  const [visible, setVisible] = useState(false);
-  const [sectionInView, setSectionInView] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [showStickyBar, setShowStickyBar] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 620);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const section = sectionRef.current!;
+    const bar = barRef.current!;
+    const finalBooking = document.getElementById("book-a-showing")!;
+    // Only yield the bottom strip when a control would sit underneath it.
+    const controls = Array.from(document.querySelectorAll<HTMLElement>(
+      "main :is(button, summary, select, a)"
+    )).filter(control => !bar.contains(control));
+    function update() {
+      const height = bar.offsetHeight;
+      const bottom = window.innerHeight;
+      const pastBar = section.getBoundingClientRect().bottom <= 0;
+      setShowStickyBar(Boolean(height && window.scrollY > 620 && pastBar &&
+        finalBooking.getBoundingClientRect().top > bottom &&
+        !controls.some(control => {
+          const rect = control.getBoundingClientRect();
+          return rect.top < bottom && rect.bottom > bottom - height && rect.height > 0;
+        })));
+    }
+    const resize = new ResizeObserver(update);
+    resize.observe(bar);
+    resize.observe(document.body);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setSectionInView(entry.isIntersecting),
-      { threshold: 0.08 }
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  const showStickyBar = visible && !sectionInView;
 
   return (
     <>
@@ -67,29 +66,23 @@ export default function AvailabilityBar() {
               add a second student to a room already booked as single.
             </p>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap lg:flex-nowrap">
             {quickOptions.map((option) => (
               <ContactTrigger
-                key={option.roomType}
-                payload={{
-                  roomType: option.roomType,
-                  lease: "Student rental inquiry",
-                }}
-                className="rounded-[8px] border border-white/12 bg-white/[0.07] px-4 py-3 text-left transition hover:bg-white/[0.12] sm:min-w-[132px]"
+                key={option.interest}
+                payload={{ roomType: option.interest }}
+                className="rounded-[8px] border border-white/12 bg-white/[0.07] px-4 py-3 text-left transition hover:bg-white/[0.12] sm:min-w-[124px]"
               >
                 <span className="block text-[13px] font-extrabold text-white">
-                  {option.label}
+                  {option.occupancy === "pair" ? "Pair room" : option.floor}
                 </span>
                 <span className="mt-0.5 block text-[12px] font-bold text-white/48">
-                  from {option.price}/mo
+                  {option.occupancy === "pair" ? "from " : ""}{option.price}/mo
                 </span>
               </ContactTrigger>
             ))}
             <ContactTrigger
-              payload={{
-                roomType: "Availability",
-                lease: "Student rental inquiry",
-              }}
+              payload={{ roomType: "Availability" }}
               className="rounded-[8px] bg-[#c8f535] px-5 py-3 text-[13px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
             >
               Ask availability
@@ -99,8 +92,11 @@ export default function AvailabilityBar() {
       </section>
 
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#07111b]/94 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-18px_50px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-transform duration-300 lg:hidden ${
-          showStickyBar ? "translate-y-0" : "translate-y-full"
+        ref={barRef}
+        inert={!showStickyBar}
+        aria-hidden={!showStickyBar}
+        className={`booking-shortcut fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#07111b]/94 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-18px_50px_rgba(0,0,0,0.22)] backdrop-blur-xl lg:hidden ${
+          showStickyBar ? "visible" : "invisible"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
@@ -109,17 +105,14 @@ export default function AvailabilityBar() {
               Rooms available at ZIM.ca
             </p>
             <p className="truncate text-[11.5px] font-semibold text-white/48">
-              All-inclusive student rooms from $850/month
+              From {roomOptions.lowerSingle.price}/month
             </p>
           </div>
           <ContactTrigger
-            payload={{
-              roomType: "Availability",
-              lease: "Student rental inquiry",
-            }}
+            payload={{ roomType: "Book a tour" }}
             className="shrink-0 rounded-[8px] bg-[#c8f535] px-4 py-2.5 text-[12.5px] font-extrabold text-[#07111b]"
           >
-            Apply / Tour
+            Book a Showing
           </ContactTrigger>
         </div>
       </div>

@@ -157,7 +157,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Header />
-      <main className="bg-[#f5f1e8]">
+      <main id="main-content" tabIndex={-1} className="bg-[#f5f1e8]">
         <article>
           <section className="relative overflow-hidden bg-[#07111b] pt-32 text-white">
             {!post.cover && (

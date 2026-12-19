@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 
+import { rooms } from "@/data/roomOptions";
+
 const suiteTypes = [
   "Any room",
-  "Unit A private room",
-  "Unit A pair room - 2 friends",
-  "Unit B single occupancy",
-  "Unit B pair room - 2 friends",
+  ...rooms.map(room => room.interest),
 ];
-const leaseOptions = ["12 months", "8 months", "Flexible"];
+const leaseOptions = ["12 months"];
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -40,7 +39,7 @@ export default function SearchBar() {
               value={moveIn}
               onChange={(e) => setMoveIn(e.target.value)}
               min={minMoveIn}
-              className="w-full min-w-0 bg-transparent text-white text-[14px] font-semibold outline-none cursor-pointer [color-scheme:dark]"
+              className="w-full min-w-0 bg-transparent text-white text-base lg:text-[14px] font-semibold outline-none cursor-pointer [color-scheme:dark]"
             />
           </div>
 
@@ -49,11 +48,11 @@ export default function SearchBar() {
             <select
               value={suiteType}
               onChange={(e) => setSuiteType(e.target.value)}
-              className="w-full min-w-0 bg-transparent text-white text-[14px] font-semibold outline-none cursor-pointer appearance-none"
+              className="w-full min-w-0 bg-transparent text-white text-base lg:text-[14px] font-semibold outline-none cursor-pointer appearance-none"
             >
               {suiteTypes.map((option) => (
                 <option key={option} value={option} className="bg-[#0f1117] text-white">
-                  {option}
+                  {rooms.find(room => room.interest === option)?.label ?? option}
                 </option>
               ))}
             </select>
@@ -64,7 +63,7 @@ export default function SearchBar() {
             <select
               value={lease}
               onChange={(e) => setLease(e.target.value)}
-              className="w-full min-w-0 bg-transparent text-white text-[14px] font-semibold outline-none cursor-pointer appearance-none"
+              className="w-full min-w-0 bg-transparent text-white text-base lg:text-[14px] font-semibold outline-none cursor-pointer appearance-none"
             >
               {leaseOptions.map((option) => (
                 <option key={option} value={option} className="bg-[#0f1117] text-white">

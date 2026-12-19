@@ -83,7 +83,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const subject = "1660 Baseline Student Inquery - Zim.ca";
+  const subject = "1660 Baseline Student Inquiry - Zim.ca";
   const text = [
     "New ZIM.ca contact form inquiry",
     "",

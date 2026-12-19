@@ -1,42 +1,14 @@
 export const algonquinRentalFaqs = [
   {
-    question: "How close is ZIM.ca to Algonquin College?",
-    answer:
-      "ZIM.ca is near Algonquin College in the Baseline Road, College Square, and Baseline Station area. Students should confirm their exact route before booking.",
+    question: "Where does the walking route start?",
+    answer: "The map starts at 1660 Baseline Road. If you’re viewing a room at 1658, use that address as your starting point.",
   },
   {
-    question: "Are the rooms furnished?",
-    answer:
-      "Yes. ZIM.ca offers furnished student rooms with a bed, mattress, desk, and office chair included.",
+    question: "Where can I pick up groceries near campus?",
+    answer: "College Square is near Algonquin College. Check the walking route from your last class if you plan to stop there on the way home.",
   },
   {
-    question: "Are utilities included?",
-    answer:
-      "Yes. Hydro, water, heat, central A/C, internet, and laundry are included.",
-  },
-  {
-    question: "Is internet included?",
-    answer:
-      "Yes. Internet is included with the ZIM.ca student rental setup.",
-  },
-  {
-    question: "How much do student rooms start at?",
-    answer:
-      "Rooms start from $850/month based on the current room data shown on ZIM.ca. Pricing may vary by unit and setup.",
-  },
-  {
-    question: "Is ZIM.ca near Baseline Station?",
-    answer:
-      "Yes. ZIM.ca is in Nepean near Baseline Station and College Square.",
-  },
-  {
-    question: "How do I book a showing?",
-    answer:
-      "Use the Book a Showing button or contact form on ZIM.ca to ask about current rooms and move-in dates.",
-  },
-  {
-    question: "Is this a good option for Algonquin College students?",
-    answer:
-      "It can be a practical off-campus option for students who want furnished rooms, included utilities, internet, laundry, and access to nearby transit and daily essentials.",
+    question: "Can I see a room while I’m visiting campus?",
+    answer: "Use Book a Showing and include the dates you’ll be in Ottawa. Management can confirm available times.",
   },
 ];

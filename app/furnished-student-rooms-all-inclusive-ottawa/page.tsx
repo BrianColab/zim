@@ -118,7 +118,7 @@ const faqSchema = {
       name: "How much are furnished all-inclusive student rooms at ZIM.ca?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Unit B single rooms start at $850/month. Unit A single rooms are $900/month. Pair rooms (two friends applying together) range from $1000 to $1200/month depending on the unit.",
+        text: "Semi-Basement single rooms start at $850/month. Upper Floor single rooms are $900/month. Pair rooms (two friends applying together) range from $1000 to $1200/month depending on the unit.",
       },
     },
     {
@@ -146,7 +146,7 @@ export default function FurnishedAllInclusiveStudentRoomsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Header />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="relative flex min-h-[680px] flex-col overflow-hidden bg-[#07111b] sm:min-h-[740px]">
           <div className="absolute inset-0">
             <Image

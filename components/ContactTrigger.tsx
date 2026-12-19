@@ -8,6 +8,7 @@ type ContactTriggerProps = {
     roomType?: string;
     moveIn?: string;
     lease?: string;
+    preference?: string;
   };
 };
 
@@ -20,7 +21,9 @@ export default function ContactTrigger({
   return (
     <button
       type="button"
-      onClick={() => {
+      aria-haspopup="dialog"
+      onClick={(event) => {
+        event.currentTarget.focus({ preventScroll: true });
         onOpen?.();
         window.dispatchEvent(
           new CustomEvent("zim:open-contact", { detail: payload })

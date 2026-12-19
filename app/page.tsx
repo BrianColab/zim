@@ -2,19 +2,15 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import AvailabilityBar from "@/components/AvailabilityBar";
 import HomepageSeoSections from "@/components/HomepageSeoSections";
-import OttawaNeighborhoodSection from "@/components/OttawaNeighborhoodSection";
 import FeaturedHomes from "@/components/FeaturedHomes";
 import FloatingWalkRoute from "@/components/FloatingWalkRoute";
 import GallerySlideshow from "@/components/GallerySlideshow";
 import ImportantNotes from "@/components/ImportantNotes";
 import MoveInChecklist from "@/components/MoveInChecklist";
-import ValueProps from "@/components/ValueProps";
 import BlogPreview from "@/components/BlogPreview";
 import CommuteSnapshot from "@/components/CommuteSnapshot";
 import ShoppingHubs from "@/components/ShoppingHubs";
 import LandlordCTA from "@/components/LandlordCTA";
-import StudentHousingResources from "@/components/StudentHousingResources";
-import ScrollReveal from "@/components/ScrollReveal";
 import Footer from "@/components/Footer";
 import ContactDrawer from "@/components/ContactDrawer";
 import type { Metadata } from "next";
@@ -136,55 +132,22 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Header />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero />
-        <ScrollReveal>
-          <AvailabilityBar />
-        </ScrollReveal>
-        <ScrollReveal>
+        <AvailabilityBar />
+        <div id="furnished-student-rooms" className="scroll-mt-[72px]">
           <FeaturedHomes />
-        </ScrollReveal>
-        <ScrollReveal>
-          <HomepageSeoSections />
-        </ScrollReveal>
-        <ScrollReveal>
-          <OttawaNeighborhoodSection />
-        </ScrollReveal>
-        <ScrollReveal>
+        </div>
+        <div>
           <GallerySlideshow />
-        </ScrollReveal>
-        <ScrollReveal>
           <ImportantNotes />
-        </ScrollReveal>
-        <ScrollReveal>
           <MoveInChecklist />
-        </ScrollReveal>
-        <ScrollReveal>
-          <ValueProps />
-        </ScrollReveal>
-        <ScrollReveal>
-          <BlogPreview />
-        </ScrollReveal>
-        <ScrollReveal>
           <CommuteSnapshot />
-        </ScrollReveal>
-        <ScrollReveal>
           <ShoppingHubs />
-        </ScrollReveal>
-        <ScrollReveal>
+          <HomepageSeoSections />
+          <BlogPreview />
           <LandlordCTA />
-        </ScrollReveal>
-        <ScrollReveal>
-          <StudentHousingResources
-            links={[
-              "resourceHub",
-              "algonquin",
-              "baseline",
-              "parents",
-              "international",
-            ]}
-          />
-        </ScrollReveal>
+        </div>
       </main>
       <Footer />
       <FloatingWalkRoute />

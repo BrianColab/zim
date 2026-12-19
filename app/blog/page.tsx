@@ -54,7 +54,7 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
       />
       <Header />
-      <main className="bg-[#f5f1e8]">
+      <main id="main-content" tabIndex={-1} className="bg-[#f5f1e8]">
         <section className="relative overflow-hidden bg-[#07111b] pt-32 text-white">
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(200,245,53,.08)_1px,transparent_1px),linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px)] bg-[size:46px_46px] opacity-45" />
           <div className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">

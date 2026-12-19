@@ -116,3 +116,46 @@ body {
     transition: none;
   }
 }
+
+/* The viewport shortcut yields to navigation, room photos and modal dialogs. */
+body:has(dialog[open], header [aria-expanded="true"], [aria-label="Close image"]) .booking-shortcut {
+  visibility: hidden;
+}
+
+.contact-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(100%, 480px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: #f7f4ed;
+  overflow: hidden;
+}
+
+.contact-panel[open] {
+  box-shadow: 0 0 80px rgb(0 0 0 / 35%);
+}
+
+.contact-panel::backdrop {
+  background: rgb(7 17 27 / 60%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-panel {
+    transition: transform 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete;
+  }
+
+  .contact-panel:not([open]) {
+    transform: translateX(100%);
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  @starting-style {
+    .contact-panel[open] {
+      transform: translateX(100%);
+    }
+  }
+}

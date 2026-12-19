@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ContactTrigger from "./ContactTrigger";
 import ZimLogo from "./ZimLogo";
 
 const footerGroups = [
@@ -36,25 +35,17 @@ export default function Footer() {
             <div className="mb-3">
               <ZimLogo compact />
             </div>
-            <p className="max-w-[260px] text-[12.5px] leading-relaxed text-white/35">
+            <p className="max-w-[260px] text-[12.5px] leading-relaxed text-white/75">
               Furnished student rooms in Nepean, Ottawa near Algonquin College
               and Baseline Station.
+              <span className="mt-1 block">Professionally managed by Modern Host.</span>
             </p>
-            <ContactTrigger
-              payload={{
-                roomType: "Availability",
-                lease: "Footer showing inquiry",
-              }}
-              className="mt-5 inline-flex rounded-[10px] bg-[#c8f535] px-4 py-3 text-[12px] font-extrabold text-[#07111b] transition hover:bg-[#d6fa57]"
-            >
-              Contact / Book a Showing
-            </ContactTrigger>
-            <p className="mt-6 text-[12px] text-white/25">
-              (c) 2026 ZIM.ca. All rights reserved.
+            <p className="mt-6 text-[12px] text-white/65">
+              © {Math.max(2027, new Date().getFullYear())} ZIM.ca. All rights reserved.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4 sm:gap-8">
             {footerGroups.map((group) => (
               <nav key={group.title} aria-label={group.title}>
                 <p className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-white/70">
@@ -65,7 +56,7 @@ export default function Footer() {
                     <Link
                       key={link.label}
                       href={link.href}
-                      className="text-[13px] text-white/35 transition-colors hover:text-white/75"
+                      className="text-sm text-white/75 transition-colors hover:text-white"
                     >
                       {link.label}
                     </Link>

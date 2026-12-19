@@ -1,10 +1,16 @@
 import Image from "next/image";
-import ContactTrigger from "./ContactTrigger";
 import WalkRouteButton from "./WalkRouteButton";
+
+// Keep the underline and checklist on the same responsive indent.
+const collegeScale =
+  "text-[clamp(1.625rem,7vw,2rem)] sm:text-[clamp(2rem,4.6vw,2.5rem)] lg:text-[clamp(2.5rem,3.6vw,3.25rem)]";
+
+const actionClass =
+  "inline-flex min-h-[78px] max-w-full items-center gap-3 rounded-[10px] border px-4 py-3 text-left transition";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[680px] flex-col overflow-hidden bg-[#07111b] sm:min-h-[760px] lg:min-h-[860px]">
+    <section className="relative flex min-h-[clamp(36rem,94svh,48rem)] flex-col overflow-hidden bg-[#07111b] lg:min-h-[clamp(38rem,84svh,52rem)]">
       <div className="absolute inset-0">
         <Image
           src="/images/main.jpg"
@@ -16,59 +22,75 @@ export default function Hero() {
           className="object-cover object-[62%_42%]"
         />
         <div className="absolute inset-0 bg-[#07111b]/18" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06101a]/88 via-[#07111b]/38 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06101a]/88 via-[#07111b]/55 lg:via-[#07111b]/38 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#06101a]/44 via-transparent to-[#06101a]/72" />
       </div>
 
-      <div className="relative flex flex-1 flex-col justify-end">
-        <div className="mx-auto w-full max-w-7xl px-4 pb-0 pt-28 sm:px-6 sm:pt-32 lg:px-8">
-          <div className="mb-9 max-w-[760px] sm:mb-12">
-            <h1
-              className="mb-5 font-heading font-extrabold leading-[0.9] text-white sm:mb-6 sm:leading-[0.86]"
-              style={{
-                fontSize: "clamp(3.45rem, 8.6vw, 8.2rem)",
-              }}
-            >
-              Ottawa Student Rentals
-              <br />
-              Near{" "}
-              <span className="underline decoration-[#c8f535] decoration-[6px] underline-offset-[12px]">
-                Algonquin College.
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-12 pt-[106px] sm:px-6 sm:pb-16 lg:px-8">
+        {/* Split spare space equally above and below the copy, keeping the actions in place. */}
+        <div className="flex max-w-2xl flex-1 flex-col after:grow-2">
+          <div className="grow" />
+          <h1 className="mt-3.5 font-heading text-[clamp(2.25rem,9.8vw,2.75rem)] font-extrabold text-white sm:text-[clamp(2.875rem,6.4vw,3.5rem)] lg:text-[clamp(3.5rem,5.3vw,4.75rem)]">
+            <span className="mb-2 block translate-y-[calc(0.5rem+0.15em)] pl-[2em] leading-none">
+              <span className="block text-[clamp(1.125rem,0.34em,1.5rem)] font-semibold leading-tight tracking-[-0.02em] text-white/90">
+                Ottawa, Ontario
               </span>
-            </h1>
-            <p className="text-white/72 text-[1.02rem] sm:text-[1.16rem] leading-[1.55] max-w-[380px] font-medium">
-              Modern student housing in Ottawa near Algonquin campus.
-              <br />
-              All students welcome. Built for focus. Made for life.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ContactTrigger
-                payload={{
-                  roomType: "Unit B single occupancy",
-                  lease: "Student rental inquiry",
-                }}
-                className="inline-flex max-w-full items-center gap-4 rounded-[12px] border border-[#c8f535]/70 bg-[#c8f535] px-5 py-4 text-left text-[#07111b] shadow-[0_22px_60px_rgba(0,0,0,0.3)] transition hover:bg-[#d6fa57] sm:min-w-[365px]"
+            </span>{" "}
+            <span className="block leading-[1.1] tracking-[-0.04em]">
+              Student Rentals
+            </span>{" "}
+            <span className={`${collegeScale} mt-[calc(0.5rem-0.45em)] block font-bold leading-[1.25] tracking-[-0.03em]`}>
+              <span className="font-sans text-[0.6em] font-medium tracking-normal">near</span>{" "}
+              <span className="inline-block border-b-[3px] border-[#c8f535] lg:border-b-4">
+                Algonquin College
+              </span>
+            </span>
+          </h1>
+          <ul className={`${collegeScale} mt-4 space-y-1 pl-[1.45em]`}>
+            {["Fully furnished.", "All-inclusive.", "Close to campus."].map((benefit) => (
+              <li
+                key={benefit}
+                className="flex items-center gap-2.5 text-[1.0625rem] font-semibold leading-[1.35] text-white sm:text-xl"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] bg-[#07111b] text-[24px] font-black text-[#c8f535]">
-                  $
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="size-[1em] shrink-0 text-[#c8f535]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="m1.5 10 5 5 12-11" />
+                </svg>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+          <div className="mb-13 grow" />
+          <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-stretch">
+            <a
+              href="#suites"
+              className={`${actionClass} border-[#c8f535]/70 bg-[#c8f535] text-[#07111b] hover:bg-[#d6fa57]`}
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#07111b] text-[24px] font-black text-[#c8f535]">
+                $
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[11px] font-extrabold uppercase leading-4 tracking-[0.16em]">
+                  All-inclusive rooms
                 </span>
-                <span className="min-w-0">
-                  <span className="block text-[11px] font-black uppercase tracking-[0.16em]">
-                    All-inclusive rooms from
-                  </span>
-                  <span className="mt-1 block font-heading text-[clamp(2rem,7vw,3.2rem)] font-black leading-none tracking-[-0.025em]">
-                    $850/mo
-                  </span>
-                  <span className="mt-1 block text-[12px] font-extrabold leading-tight">
-                    Furnished + utilities + WiFi + laundry included
-                  </span>
+                <span className="mt-0.5 block font-heading text-2xl font-extrabold leading-7 tracking-[-0.025em]">
+                  From $850/mo
                 </span>
-              </ContactTrigger>
+              </span>
+            </a>
 
-              <WalkRouteButton className="inline-flex max-w-full items-center gap-3 rounded-[10px] border border-white/12 bg-white/[0.08] px-4 py-3 text-left text-white shadow-[0_18px_48px_rgba(0,0,0,0.22)] backdrop-blur-md transition hover:border-[#c8f535]/60 hover:bg-white/[0.12]" />
-            </div>
+            <WalkRouteButton
+              className={`${actionClass} border-white/25 bg-[#07111b]/60 text-white backdrop-blur-md hover:border-[#c8f535]/60 hover:bg-[#07111b]/80`}
+            />
           </div>
-
         </div>
       </div>
     </section>

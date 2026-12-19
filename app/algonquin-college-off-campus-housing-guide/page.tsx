@@ -125,7 +125,7 @@ export default function AlgonquinCollegeHousingGuidePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="relative flex min-h-[680px] flex-col overflow-hidden bg-[#07111b] sm:min-h-[740px]">
           <div className="absolute inset-0">
             <Image
